@@ -23,7 +23,7 @@ class Usuario(Base):
         self.admin = admin
 
 class Pedido(Base):
-    _tablename__ = "pedidos"
+    __tablename__ = "pedidos"
 
     id = Column("id", Integer, primary_key=True, autoincrement=True)
     status = Column("status", String)
