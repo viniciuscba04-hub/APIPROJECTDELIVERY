@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, Column, String, Boolean, Float, Integer, ForeignKey
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import declarative_base, relationship
 
 db = create_engine("sqlite:///banco.db")
 
@@ -29,13 +29,15 @@ class Pedido(Base):
     status = Column("status", String)
     usuario = Column("usuario", ForeignKey("usuarios.id"))
     preco = Column("preco", Float)
-    # itens
+    itens = relationship("ItemPedido", cascade="all, delete")
 
     def __init__ (self, usuario, status="PENDENTE", preco=0):
         self.usuario = usuario
         self.status = status
         self.preco = preco
 
+    def calcular_preco(self):
+        self.preco = sum(item.quantidade * item.preco_unitario for item in self.itens)
         
 class ItemPedido(Base):
     __tablename__ = "itens_pedido"
